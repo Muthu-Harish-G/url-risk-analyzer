@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 
 const SCHEMA = `
@@ -34,6 +36,7 @@ const SCHEMA = `
 `;
 
 export async function createDatabase(dataDir = 'data/pgdata') {
+  if (dataDir) fs.mkdirSync(path.dirname(path.resolve(dataDir)), { recursive: true });
   const db = dataDir ? new PGlite(dataDir) : new PGlite();
   await db.exec(SCHEMA);
   return db;
